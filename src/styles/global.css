@@ -1,0 +1,331 @@
+/* ============================================
+   전역 스타일 리셋 및 기본 설정
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg-start: #1a0533;
+  --color-bg-end: #2d1b69;
+  --color-primary: #FF6B6B;
+  --color-accent: #FF6B9D;
+  --color-yellow: #FFD93D;
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.7);
+  --color-card-bg: rgba(255, 255, 255, 0.08);
+  --color-card-border: rgba(255, 255, 255, 0.15);
+  --border-radius: 20px;
+  --transition: 0.3s ease;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+  min-height: 100vh;
+  color: var(--color-text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* 배경 파티클 효과 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(107, 107, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 107, 157, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   앱 레이아웃
+   ============================================ */
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+}
+
+/* ============================================
+   헤더
+   ============================================ */
+
+.app-header {
+  text-align: center;
+  animation: titleBounce 2s ease-in-out infinite;
+}
+
+.app-title {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #FFD93D, #FF6B9D, #FF6B6B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.title-emoji {
+  -webkit-text-fill-color: initial;
+  background: none;
+  animation: emojiSpin 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+.title-emoji:last-child {
+  animation-delay: 0.5s;
+  animation-direction: alternate;
+}
+
+.app-subtitle {
+  margin-top: 0.5rem;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: var(--color-text-muted);
+  min-height: 1.8em;
+}
+
+/* ============================================
+   메인 컨텐츠
+   ============================================ */
+
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ============================================
+   푸터 / 컨트롤
+   ============================================ */
+
+.app-footer {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* ============================================
+   컨트롤 패널
+   ============================================ */
+
+.controls-container {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  backdrop-filter: blur(10px);
+}
+
+/* 재생/정지 버튼 */
+.play-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2.5rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+}
+
+.play-btn:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 3px;
+}
+
+.play-btn.playing {
+  background: linear-gradient(135deg, #FF6B6B, #FF6B9D);
+  color: white;
+  animation: btnPulse 2s ease-in-out infinite;
+}
+
+.play-btn.paused {
+  background: linear-gradient(135deg, #4CAF50, #45B7D1);
+  color: white;
+}
+
+.play-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.play-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+/* 속도 조절 */
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.speed-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-right: 0.25rem;
+}
+
+.speed-btn {
+  padding: 0.4rem 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.speed-btn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.speed-btn.active {
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+  background: rgba(255, 217, 61, 0.15);
+  font-weight: 600;
+}
+
+.speed-btn:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   반응형 디자인
+   ============================================ */
+
+/* 모바일 (~ 480px) */
+@media (max-width: 480px) {
+  .app {
+    padding: 1.5rem 0.75rem;
+    gap: 1rem;
+  }
+
+  .cat-image {
+    width: 140px;
+  }
+
+  .controls-container {
+    padding: 1.2rem 1rem;
+  }
+
+  .play-btn {
+    padding: 0.65rem 2rem;
+    font-size: 1rem;
+  }
+
+  .speed-controls {
+    gap: 0.4rem;
+  }
+
+  .speed-btn {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* 태블릿 (481px ~ 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .cat-image {
+    width: 160px;
+  }
+}
+
+/* 데스크탑 (769px~) */
+@media (min-width: 769px) {
+  .app {
+    padding: 3rem 2rem;
+  }
+
+  .cat-image {
+    width: 200px;
+  }
+
+  .controls-container {
+    flex-direction: row;
+    justify-content: center;
+    padding: 1.5rem 2rem;
+  }
+}
+
+/* 터치 디바이스 */
+@media (hover: none) and (pointer: coarse) {
+  .play-btn:hover,
+  .speed-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .play-btn:active {
+    transform: scale(0.95);
+  }
+}
+
+/* 고대비 모드 */
+@media (prefers-contrast: high) {
+  :root {
+    --color-card-border: rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* 애니메이션 줄이기 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .cat-stage.dancing .cat-wrapper,
+  .cat-stage.paused .cat-wrapper,
+  .note,
+  .floor-line,
+  .light,
+  .app-header,
+  .title-emoji,
+  .play-btn {
+    animation: none;
+  }
+
+  .cat-stage.paused .cat-wrapper {
+    opacity: 0.7;
+  }
+}
